@@ -1,0 +1,470 @@
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  /* Using Inter or Helvetica as fallback for PP Neue Montreal */
+  font-family: 'PP Neue Montreal', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 100;
+  background-color: #ffffff;
+  color: #111111;
+  /* Removed body margin constraints; moving to App container */
+  cursor: none;
+  /* Hide standard cursor */
+}
+
+a {
+  cursor: none;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: -10px;
+  /* Offset by half size to center it */
+  left: -10px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #d62d0b;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: border-color 0.2s ease, opacity 0.2s ease, width 0.3s ease, height 0.3s ease, top 0.3s ease, left 0.3s ease, background-color 0.3s ease;
+}
+
+/* Instant color swap on red backgrounds — no CSS transition */
+.custom-cursor.cursor-on-red {
+  border-color: #ffffff;
+}
+
+.cursor-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: white;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.custom-cursor.cursor-expanded {
+  width: 80px;
+  height: 80px;
+  top: -40px;
+  left: -40px;
+  background-color: #d62d0b;
+  border-color: #d62d0b;
+}
+
+.custom-cursor.cursor-expanded .cursor-text {
+  opacity: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  padding: 13.75px;
+  /* Global margin applied inwardly to the absolute bounds constraint */
+  overflow-x: hidden;
+  /* Prevent horizontal scroll bars */
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  /* Set to 60px */
+}
+
+.header-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-box {
+  background-color: #d62d0b;
+  /* Adjusted red to match image */
+  width: 120px;
+  /* Made box bigger based on new image */
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-circle {
+  background-color: #ffffff;
+  width: 44px;
+  /* Scaled up circle */
+  height: 44px;
+  border-radius: 50%;
+}
+
+.logo-text {
+  margin-top: 10px;
+  font-size: 26px;
+  /* Larger, thinner font for MONTRO */
+  letter-spacing: -0.5px;
+  font-weight: 100;
+}
+
+/* Slang Section */
+.slang-section {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  /* Set to 60px to match header gap */
+  padding-left: 0;
+}
+
+.slogan-wrapper {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.slogan-circle {
+  position: absolute;
+  top: 50%;
+  left: 32%;
+  /* Adjusted slightly for the smaller typography scale */
+  transform: translateY(-50%);
+  height: 125%;
+  /* Tuned down a bit relative to the smaller text */
+  aspect-ratio: 1 / 1;
+  border: 1px solid #d62d0b;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+h1 {
+  /* Using fixed mobile sizes as requested instead of responsive clamp */
+  font-size: 55px;
+  font-weight: 100;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: #222;
+}
+
+/* Paragraph Section */
+.paragraph-section {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 60px;
+  /* Unified even gap */
+  padding-right: 15vw;
+  /* Switch back to standard flexbox padding constraints */
+}
+
+.intro-paragraph {
+  font-size: 16px;
+  text-align: right;
+  line-height: 1.4;
+  color: #555;
+  letter-spacing: -0.01em;
+  max-width: 500px;
+}
+
+.highlight-text {
+  color: #d62d0b;
+}
+
+/* Gallery Section */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 13.75px;
+  margin-bottom: 13.75px;
+}
+
+/* Image Wrappers for GSAP Reveals */
+.image-reveal-wrapper {
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  /* Default hidden state prevents initial flash without triggering visibility recalculation lag */
+  clip-path: inset(100% 0 0 0);
+  /* GPU Acceleration to avoid lag spikes during GSAP initialization */
+  will-change: clip-path;
+  /* Fix Safari bleeding issues */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.content-image {
+  background-color: #f2f2f2;
+  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* GPU Acceleration to avoid lag spikes */
+  will-change: transform;
+  /* Fix Safari bleeding issues */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* Removed border radius here since wrapper handles it */
+}
+
+/* Full width image box */
+.box-full {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  /* Ultra wide look */
+}
+
+.gallery-row {
+  display: flex;
+  gap: 13.75px;
+}
+
+.box-gallery-left {
+  position: relative;
+  flex: 1.5;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+}
+
+.box-gallery-right {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+}
+
+.box-half {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1 / 1;
+  /* Square boxes for the two images next to each other */
+}
+
+/* Content rows */
+.content-row {
+  display: flex;
+  gap: 13.75px;
+  margin-bottom: 13.75px;
+}
+
+
+.content-text-col,
+.content-image-col {
+  flex: 1;
+  display: flex;
+}
+
+.content-text-col {
+  align-items: center;
+  justify-content: center;
+}
+
+.text-content-wrapper {
+  position: relative;
+  max-width: 350px;
+  padding: 20px;
+}
+
+.content-paragraph {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.left-align {
+  text-align: left;
+}
+
+.right-align {
+  text-align: right;
+}
+
+/* Small graphic elements */
+.decorator-arrow-right {
+  position: absolute;
+  right: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 90px;
+  height: auto;
+}
+
+.decorator-arrow-left {
+  position: absolute;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%) scaleX(-1);
+  width: 90px;
+  height: auto;
+}
+
+/* Footer Styles */
+.montro-footer {
+  background-color: #e43b17;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 80px;
+  min-height: 250px;
+  gap: 40px;
+  position: relative;
+  z-index: 10;
+  border-radius: 12px;
+  /* Matching the images */
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 300;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  /* Align links right inside column */
+  text-align: right;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  opacity: 0.8;
+  position: relative;
+  display: inline-block;
+  padding: 4px 10px;
+  overflow: hidden;
+  transition: color 0.4s ease, opacity 0.3s ease;
+}
+
+.footer-links a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  transform: translateX(101%);
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: -1;
+}
+
+.footer-links a:hover {
+  color: #e43b17;
+  opacity: 1;
+}
+
+.footer-links a:hover::before {
+  transform: translateX(0);
+}
+
+.footer-title-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 30px;
+  /* Slight optical lift to center the baseline */
+}
+
+.footer-circle-container {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background-color: white;
+}
+
+/* Responsive Customizations */
+@media (max-width: 1024px) {
+  .montro-footer {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .montro-footer {
+    flex-direction: column;
+    padding: 40px 20px;
+    align-items: center;
+    /* Center the overall column */
+    gap: 30px;
+  }
+
+  .footer-links {
+    align-items: flex-end;
+    /* Keep links themselves right-aligned */
+    width: 100%;
+    /* Force width to allow alignment space */
+    padding-right: 20px;
+    /* Internal inset matching edge */
+    text-align: right;
+  }
+
+  .footer-title-container {
+    width: 100%;
+  }
+
+  .footer-circle {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+
+  /* Dynamically lessen the right push if on smaller mobile screens so the text has room to breathe */
+  .paragraph-section {
+    padding-right: 0;
+  }
+
+  .gallery-row {
+    flex-direction: column;
+  }
+
+  .content-row {
+    flex-direction: column;
+  }
+
+  .content-row.reverse {
+    flex-direction: column-reverse;
+  }
+
+  .decorator-arrow-right,
+  .decorator-arrow-left {
+    display: none;
+  }
+}
